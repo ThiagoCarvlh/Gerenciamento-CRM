@@ -1,0 +1,58 @@
+/* ── Design Tokens ──────────────────────────────────────────────────────
+   Single source of truth for the Nexus CRM design system. Values here are
+   consumed both as Tailwind utilities (@theme block → bg-primary, etc.)
+   and as raw var() references by the legacy hand-written classes in
+   index.css (.btn-primary, .glass-card, .sidebar-nav-item, etc.) so both
+   layers stay in sync from one place.
+   ────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  /* Semantic color aliases onto Tailwind's own stock palette */
+  --color-primary: var(--color-indigo-600);
+  --color-primary-light: var(--color-indigo-500);
+  --color-accent: var(--color-violet-600);
+  --color-accent-light: var(--color-violet-500);
+  --color-success: var(--color-emerald-600);
+  --color-warning: var(--color-amber-600);
+  --color-error: var(--color-rose-600);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-text-muted: var(--color-slate-400);
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-badge: 20px;
+  --radius-control: 10px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 8px 30px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-glow-indigo: 0 0 20px rgba(99, 102, 241, 0.15);
+  --shadow-button: 0 2px 8px rgba(79, 70, 229, 0.25);
+  --shadow-button-hover: 0 4px 16px rgba(79, 70, 229, 0.35);
+  --shadow-modal: 0 20px 60px rgba(15, 23, 42, 0.18), 0 8px 24px rgba(15, 23, 42, 0.10);
+
+  /* Easing */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Radix state-driven animations (Dialog / Select) */
+  --animate-overlay-show: overlayShow 0.2s ease-out;
+  --animate-overlay-hide: overlayHide 0.15s ease-in;
+  --animate-content-show: contentShow 0.2s var(--ease-spring);
+  --animate-content-hide: contentHide 0.15s ease-in;
+}
+
+:root {
+  --bg-app: #F0F2F8;
+  --bg-sidebar: linear-gradient(180deg, #0F172A 0%, #1a1145 100%);
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-solid: #ffffff;
+  --border-card: rgba(226, 232, 240, 0.6);
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.35s var(--ease-spring);
+}
